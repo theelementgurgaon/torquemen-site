@@ -1,0 +1,87 @@
+/* torquemen.com/play · shared game styles (site tokens from site.css) */
+.play-top{padding-top:24px;padding-bottom:4px}
+.play-h1{margin:6px 0 6px;font:400 52px/.92 var(--f-mark);letter-spacing:.01em;color:#fff;text-wrap:balance}
+.play-lede{margin:0;color:var(--mist);max-width:56ch}
+.gamebox{max-width:540px;margin:16px auto 8px;background:var(--night);border:1px solid rgba(236,235,230,.12);border-radius:18px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.g-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px/1.2 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mist2)}
+.g-row button{all:unset;cursor:pointer;color:var(--sun-lt);text-decoration:underline;text-underline-offset:3px}
+.g-row button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.g-q{margin:0;font:600 22px/1.3 var(--f-body);color:#fff;text-wrap:balance}
+.g-big{margin:0;font:400 46px/.95 var(--f-mark);letter-spacing:.01em;color:#fff}
+.g-big em{font-style:normal;color:var(--sun)}
+.progress{height:6px;border-radius:3px;background:rgba(236,235,230,.12);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:#fff;border:1.5px solid rgba(236,235,230,.18);border-radius:14px;padding:16px;font:600 17px/1.35 var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.opt:disabled{cursor:default}
+.opt.picked{border-color:var(--sun);background:rgba(222,126,59,.16)}
+.opt.other{opacity:.7}
+.opt .o-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.opt .pct{font:400 30px/1 var(--f-mark);color:var(--sun);white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:rgba(236,235,230,.12);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .7s ease}
+.opt.other .meter i{background:var(--mist2)}
+.note{font-size:13.5px;color:var(--mist2);margin:0;line-height:1.45}
+.note b{color:#fff}
+.g-actions{display:flex;flex-direction:column;gap:8px}
+.g-actions .btn{width:100%}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid var(--bone)}
+.linkish{all:unset;cursor:pointer;color:var(--mist2);font-size:14px;text-align:center;padding:6px;text-decoration:underline;text-underline-offset:3px}
+.linkish:focus-visible{outline:2px solid var(--sun)}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-row .btn{width:100%}
+.card-x{background:linear-gradient(160deg,#22305a,#0e1527);border:1px solid rgba(236,235,230,.16);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+.card-x .tn{font:400 48px/.92 var(--f-mark);letter-spacing:.01em;color:var(--sun)}
+.card-x .mark{font-size:22px;color:#fff}
+.card-x p{margin:0}
+.brandline{border-top:1px solid rgba(236,235,230,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.play-more{padding-top:18px;padding-bottom:36px}
+.more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.more{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;background:var(--night);border:1px solid rgba(236,235,230,.12);border-radius:14px;padding:16px}
+.more b{font:400 28px/1 var(--f-mark);letter-spacing:.02em}
+.more span{color:var(--mist2);font-size:14px}
+.more i{font-style:normal;font:600 13px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-lt);margin-top:6px}
+@media (min-width:760px){.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* modal sheets: city picker and WhatsApp gate */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,16,.74);display:flex;align-items:flex-end;justify-content:center;padding:16px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.sheet{width:min(520px,100%);background:var(--night);border:1px solid rgba(236,235,230,.14);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;max-height:86vh;overflow:auto;box-sizing:border-box}
+.sheet-h{margin:0;font:400 36px/.95 var(--f-mark);color:#fff;letter-spacing:.01em}
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.city-btn{background:var(--card);color:#fff;border:1.5px solid rgba(236,235,230,.16);border-radius:12px;min-height:48px;font:600 15px/1.2 var(--f-body);cursor:pointer;padding:8px}
+.city-btn.on{border-color:var(--sun)}
+.gate-form{display:flex;flex-direction:column;gap:10px}
+.gate-form .l{font:600 13px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mist2)}
+.g-in{display:flex;gap:8px}
+.g-in .cc{display:grid;place-items:center;padding:0 12px;border-radius:10px;background:var(--card);color:#fff;font-weight:600}
+.g-in input{flex:1;min-width:0;height:50px;border-radius:10px;border:1.5px solid rgba(236,235,230,.25);background:#0b1120;color:#fff;font:500 18px/1 var(--f-body);padding:0 12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mist);line-height:1.4}
+.consent input{width:20px;height:20px;margin-top:1px;flex:0 0 auto;accent-color:var(--sun)}
+.consent a{color:var(--sun-lt)}
+.msg{margin:0;font-size:14px;color:var(--bone);min-height:20px}
+.msg.err{color:var(--sun-lt)}
+
+/* Zyada Ya Kam */
+.zy-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.zy-pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;background:var(--card);color:#fff;border:1.5px solid rgba(236,235,230,.18);border-radius:16px;padding:18px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.zy-pick b{font:400 34px/1 var(--f-mark);letter-spacing:.02em}
+.zy-pick span{font-size:14px;color:var(--mist2)}
+.zy-pick .val{font:400 30px/1 var(--f-mark);color:#fff;letter-spacing:.02em}
+.zy-pick.right{border-color:#7fc79a;background:rgba(127,199,154,.14)}
+.zy-pick.wrong{border-color:var(--sun);background:rgba(222,126,59,.16)}
+.zy-pick:disabled{cursor:default}
+.streak{font:400 64px/.9 var(--f-mark);color:var(--sun)}
+.fact{background:rgba(236,235,230,.06);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--bone)}
+.fact b{color:var(--sun-lt)}
+
+/* The Leave Application */
+.lv-doc{width:100%;min-height:230px;box-sizing:border-box;border-radius:12px;border:0;background:#f6f1e7;color:#1d1a16;padding:14px;font:16px/1.5 Georgia,"Times New Roman",serif;resize:vertical}
+.lv-doc:focus{outline:3px solid var(--sun)}
+.lv-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mist2)}
+.rules{display:flex;flex-direction:column;gap:8px}
+.rule{border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.35;border:1.5px solid}
+.rule b{display:block;font:600 12px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.rule.no{border-color:var(--sun);background:rgba(222,126,59,.12);color:#fff}
+.rule.ok{border-color:rgba(127,199,154,.7);background:rgba(127,199,154,.08);color:var(--bone)}
+.rule.ok b{color:#7fc79a}.rule.no b{color:var(--sun-lt)}
+.lv-img{width:100%;border-radius:12px;display:block}
+@media (prefers-reduced-motion:reduce){.meter i,.progress i{transition:none}}
