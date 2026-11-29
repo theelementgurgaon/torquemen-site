@@ -138,7 +138,7 @@
     const again = el('div', 'g-actions'); again.append(btn('btn btn-sun', 'Play again', start));
     root.append(again, T.shareRow('zyada', text));
     const bl = el('div', 'brandline');
-    bl.append(el('p', 'note', 'TORQUE is de-tan skincare for men, made for the Indian sun. Launching soon.'));
+    bl.append(el('p', 'note', 'TORQUE is skincare for men, made for the Indian day. Its first range, De-Tan, is launching soon.'));
     if (!T.joined()) bl.append(btn('btn btn-ghost', 'Get the launch offer on WhatsApp', () => T.gate('zyada', 'Get the launch offer', 'One WhatsApp the day TORQUE launches, with the launch offer.')));
     root.append(bl);
   }

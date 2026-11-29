@@ -162,7 +162,7 @@
       : `I’m ${name} on Desi Dilemmas. Which one are you? https://torquemen.com/play/dilemmas/`;
     root.append(T.shareRow('dilemmas', text), el('p', 'note', `New dilemmas in ${daysToMonday} day${daysToMonday === 1 ? '' : 's'}, every Monday.`));
     const bl = el('div', 'brandline');
-    bl.append(el('p', 'note', 'TORQUE is de-tan skincare for men, launching soon.'));
+    bl.append(el('p', 'note', 'TORQUE is skincare for men. Its first range, De-Tan, is launching soon.'));
     if (!T.joined()) bl.append(btn('btn btn-ghost', 'Get the launch offer on WhatsApp', () => T.gate('dilemmas', 'Get the launch offer', 'One WhatsApp the day TORQUE launches, with the launch offer.')));
     root.append(bl);
   }
