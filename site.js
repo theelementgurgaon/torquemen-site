@@ -70,7 +70,12 @@
         headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ phone, consent: true, page: (location.pathname + (document.body.dataset.pack ? '#' + document.body.dataset.pack : '')).slice(0, 80), user_agent: navigator.userAgent.slice(0, 300) }),
       });
-      if (r.status === 201) { f.classList.add('done'); msg.textContent = 'Done. We’ll WhatsApp you when TORQUE launches.'; }
+      if (r.status === 201) {
+        f.classList.add('done'); msg.textContent = 'Done. We’ll WhatsApp you when TORQUE launches.';
+        if (window.fbq) fbq('track', 'Lead');                                  // only loads when build.py has the ids
+        if (window.gtag) gtag('event', 'generate_lead');
+        if (window.clarity) clarity('set', 'signup', 'yes');
+      }
       else if (r.status === 409) { f.classList.add('done'); msg.textContent = 'You’re already on the list. We’ll WhatsApp you at launch.'; }
       else { throw new Error(r.status); }
     } catch (err) {
