@@ -74,7 +74,24 @@
 .fact{background:rgba(236,235,230,.06);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--bone)}
 .fact b{color:var(--sun-lt)}
 
-/* The Leave Application */
+/* Sun Score */
+.sun-card{align-items:flex-start}
+.gauge{--p:50;width:156px;height:156px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p) * 1%),rgba(236,235,230,.12) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin:6px 0 4px}
+.gauge::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#18223d}
+.gauge b{position:relative;font:400 62px/.9 var(--f-mark);color:#fff}
+.gauge span{position:relative;font-size:12px;color:var(--mist2)}
+
+/* The Gang Roast */
+.txt-in{height:50px;border-radius:10px;border:1.5px solid rgba(236,235,230,.25);background:#0b1120;color:#fff;font:500 17px/1 var(--f-body);padding:0 12px;width:100%;box-sizing:border-box}
+.txt-in:focus{outline:2px solid var(--sun);outline-offset:1px}
+.roast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roast-pick{text-align:center;min-height:56px;padding:12px 8px;overflow-wrap:anywhere}
+.awards{display:flex;flex-direction:column;gap:8px}
+.award{background:var(--card);border:1px solid rgba(236,235,230,.12);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.award b{font:600 12px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-lt)}
+.award .who{font:400 30px/1 var(--f-mark);letter-spacing:.02em;color:#fff;overflow-wrap:anywhere}
+
+/* The Leave Application (retired 30 Nov; styles kept harmlessly) */
 .lv-doc{width:100%;min-height:230px;box-sizing:border-box;border-radius:12px;border:0;background:#f6f1e7;color:#1d1a16;padding:14px;font:16px/1.5 Georgia,"Times New Roman",serif;resize:vertical}
 .lv-doc:focus{outline:3px solid var(--sun)}
 .lv-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mist2)}

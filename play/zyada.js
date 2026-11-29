@@ -243,7 +243,6 @@
     });
     root.append(pair);
     const after = el('div', 'g-actions'); root.append(after);
-    picks[0].focus();
 
     function answer(k) {
       picks.forEach((p) => { p.disabled = true; });

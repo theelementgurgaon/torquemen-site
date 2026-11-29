@@ -81,7 +81,7 @@
         if (!/^[6-9]\d{9}$/.test(phone)) { msg.textContent = 'Enter a 10-digit Indian mobile number.'; msg.classList.add('err'); return; }
         if (!cb.checked) { msg.textContent = 'Tick the box so we can WhatsApp you.'; msg.classList.add('err'); return; }
         go.disabled = true; msg.textContent = 'Saving…';
-        const st = await insert('torque_launch_list', { phone, consent: true, page: `/play/${game}/`, user_agent: navigator.userAgent.slice(0, 300) });
+        const st = await insert('torque_launch_list', { phone, consent: true, page: location.pathname.slice(0, 80), user_agent: navigator.userAgent.slice(0, 300) });
         if (st === 201 || st === 409) {
           store.set('joined', true); event(game, 'signup_done');
           if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead');
