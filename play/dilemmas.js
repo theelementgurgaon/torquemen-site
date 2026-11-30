@@ -74,7 +74,7 @@
     const h = el('h2', 'g-big'); h.innerHTML = 'Ten choices. <em>See what Indian men picked.</em>';
     root.append(h, el('p', 'note', 'One tap each. After every tap you see what share of men chose the same, overall and in your city. A new set every Monday.'));
     const a = el('div', 'g-actions');
-    a.append(btn('btn btn-sun', 'Start', () => (T.city() ? start() : T.pickCity(start))));
+    a.append(btn('btn btn-sun', 'Play now ▶', () => (T.city() ? start() : T.pickCity(start))));
     root.append(a);
   }
 

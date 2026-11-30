@@ -227,7 +227,7 @@
     const h = el('h2', 'g-big'); h.innerHTML = 'Which is more? <em>Trust your gut.</em>';
     root.append(h, el('p', 'note', 'Two choices, one tap. Cricket and football, today’s sun, UV, landmarks, rivers, the states and the map. It starts easy and gets harder. One wrong answer ends the streak.'));
     const best = store.get('zy-best'); if (best) root.append(el('p', 'note', `Your best so far: ${best} in a row.`));
-    const a = el('div', 'g-actions'); a.append(btn('btn btn-sun', 'Start', () => (T.city() ? start() : T.pickCity(start)))); root.append(a);
+    const a = el('div', 'g-actions'); a.append(btn('btn btn-sun', 'Play now ▶', () => (T.city() ? start() : T.pickCity(start)))); root.append(a);
   }
 
   function start() { streak = 0; used = new Set(); recent = []; T.event('zyada', 'start'); round(); }

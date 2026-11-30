@@ -48,7 +48,7 @@
     const [w1, room] = field('roast-room', 'Name your gang', 'Office gang, Hostel B…', '', 30);
     const [w2, nick] = field('roast-nick', 'Your nickname', 'What the group calls you', store.get('roast-nick') || '', 20);
     const msg = el('p', 'msg');
-    const go = btn('btn btn-sun', 'Start the room', async () => {
+    const go = btn('btn btn-sun', 'Start the room ▶', async () => {
       msg.classList.add('err');
       const n = nick.value.trim(), r = room.value.trim() || 'Our gang';
       if (!nickOk(n)) { msg.textContent = 'Use letters and numbers only, up to 20, and keep it friendly.'; return; }

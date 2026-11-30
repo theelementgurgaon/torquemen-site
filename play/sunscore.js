@@ -48,7 +48,7 @@
     const h = el('h2', 'g-big'); h.innerHTML = 'How much sun does <em>your day</em> take?';
     root.append(h, el('p', 'note', 'Six taps about a normal weekday. You get a score out of 100, where the most sun comes from, and how you compare with men in your city.'));
     const last = store.get('sun-last'); if (last) root.append(el('p', 'note', `Your last score: ${last}.`));
-    const a = el('div', 'g-actions'); a.append(btn('btn btn-sun', 'Start', () => (T.city() ? start() : T.pickCity(start)))); root.append(a);
+    const a = el('div', 'g-actions'); a.append(btn('btn btn-sun', 'Get my Sun Score ▶', () => (T.city() ? start() : T.pickCity(start)))); root.append(a);
   }
 
   function start() { ans = {}; qi = 0; T.event('sunscore', 'start'); question(); }

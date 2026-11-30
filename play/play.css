@@ -11,8 +11,15 @@
 .g-big em{font-style:normal;color:var(--sun)}
 .progress{height:6px;border-radius:3px;background:rgba(236,235,230,.12);overflow:hidden}
 .progress i{display:block;height:100%;background:var(--sun);transition:width .3s}
-.opt{display:block;width:100%;text-align:left;background:var(--card);color:#fff;border:1.5px solid rgba(236,235,230,.18);border-radius:14px;padding:16px;font:600 17px/1.35 var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-.opt:disabled{cursor:default}
+/* tappable answers: raised edge, an arrow, and a press-down; the arrow and edge go once answered */
+.opt{display:block;position:relative;width:100%;text-align:left;background:#26345c;color:#fff;border:1.5px solid rgba(236,235,230,.34);border-radius:14px;padding:16px 44px 16px 16px;font:600 17px/1.35 var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 4px 0 #0a0f1e;transition:transform .08s,box-shadow .08s,border-color .15s}
+.opt::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-52%);font:400 30px/1 var(--f-body);color:var(--sun-lt)}
+.opt:not(:disabled):hover{border-color:var(--sun)}
+.opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #0a0f1e}
+.opt:disabled{cursor:default;box-shadow:none;padding-right:16px}
+.opt:disabled::after{display:none}
+.gamebox .btn-sun{box-shadow:0 4px 0 #9a4f1f;transition:transform .08s,box-shadow .08s}
+.gamebox .btn-sun:active{transform:translateY(3px);box-shadow:0 1px 0 #9a4f1f}
 .opt.picked{border-color:var(--sun);background:rgba(222,126,59,.16)}
 .opt.other{opacity:.7}
 .opt .o-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -35,12 +42,21 @@
 .card-x p{margin:0}
 .brandline{border-top:1px solid rgba(236,235,230,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px}
 .play-more{padding-top:18px;padding-bottom:36px}
-.more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.more{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff;background:var(--night);border:1px solid rgba(236,235,230,.12);border-radius:14px;padding:16px}
+.more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+/* game cards: a picture of the real screen + a real-looking PLAY button; the whole card is the link */
+.more{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#fff;background:var(--night);border:1.5px solid rgba(236,235,230,.16);border-radius:18px;padding:12px 12px 16px;transition:border-color .15s,transform .08s}
+.more:hover{border-color:var(--sun)}
+.more:active{transform:scale(.99)}
+.more:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.more img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:top;border-radius:12px;display:block;background:#141d33;border:1px solid rgba(236,235,230,.1)}
+.more .gc{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0 4px}
 .more b{font:400 28px/1 var(--f-mark);letter-spacing:.02em}
-.more span{color:var(--mist2);font-size:14px}
-.more i{font-style:normal;font:600 13px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-lt);margin-top:6px}
-@media (min-width:760px){.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.more .gc > span{color:var(--mist2);font-size:14px;line-height:1.35}
+.more i{font-style:normal;font:600 12px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--mist2)}
+.more .gc > .play-btn{display:flex;color:var(--ink);align-items:center;justify-content:center;gap:10px;margin-top:6px;height:50px;background:var(--sun);color:var(--ink);border-radius:12px;font:700 18px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 4px 0 #9a4f1f}
+.more .play-btn::after{content:"▶";font-size:13px}
+.more:active .play-btn{transform:translateY(3px);box-shadow:0 1px 0 #9a4f1f}
+@media (min-width:760px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* modal sheets: city picker and WhatsApp gate */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,16,.74);display:flex;align-items:flex-end;justify-content:center;padding:16px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
@@ -62,7 +78,12 @@
 
 /* Zyada Ya Kam */
 .zy-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.zy-pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;background:var(--card);color:#fff;border:1.5px solid rgba(236,235,230,.18);border-radius:16px;padding:18px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.zy-pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:relative;width:100%;text-align:left;background:#26345c;color:#fff;border:1.5px solid rgba(236,235,230,.34);border-radius:16px;padding:18px 44px 18px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 4px 0 #0a0f1e;transition:transform .08s,box-shadow .08s,border-color .15s}
+.zy-pick::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-52%);font:400 30px/1 var(--f-body);color:var(--sun-lt)}
+.zy-pick:not(:disabled):hover{border-color:var(--sun)}
+.zy-pick:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #0a0f1e}
+.zy-pick:disabled{box-shadow:none}
+.zy-pick:disabled::after{display:none}
 .zy-pick b{font:400 34px/1 var(--f-mark);letter-spacing:.02em}
 .zy-pick span{font-size:14px;color:var(--mist2)}
 .zy-pick .val{font:400 30px/1 var(--f-mark);color:#fff;letter-spacing:.02em}
@@ -86,6 +107,7 @@
 .txt-in:focus{outline:2px solid var(--sun);outline-offset:1px}
 .roast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .roast-pick{text-align:center;min-height:56px;padding:12px 8px;overflow-wrap:anywhere}
+.roast-pick::after{display:none}
 .awards{display:flex;flex-direction:column;gap:8px}
 .award{background:var(--card);border:1px solid rgba(236,235,230,.12);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
 .award b{font:600 12px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--sun-lt)}
