@@ -1,4 +1,9 @@
-/* torquemen.com/play · shared game styles (site tokens from site.css) */
+/* torquemen.com/play · shared game styles (site tokens from site.css; the games keep their own lettering) */
+:root{--f-mark:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--f-cond:"Barlow Condensed","Arial Narrow",sans-serif;--f-body:Barlow,"Helvetica Neue",Arial,sans-serif}
+main.play,main.play~*:not(footer):not(script),dialog{font-family:var(--f-body)}
+main.play .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.play .in{max-width:1180px}
+
 .gamebox{max-width:540px;margin:16px auto 8px;background:var(--night);border:1px solid rgba(236,235,230,.12);border-radius:18px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
 .g-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px/1.2 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mist2)}
 .g-row button{all:unset;cursor:pointer;color:var(--ga);text-decoration:underline;text-underline-offset:3px}

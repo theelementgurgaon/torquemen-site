@@ -14,6 +14,13 @@
     mb.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open);
   });
 
+  /* home: see-through header until the page scrolls (or the menu opens) */
+  const hd = $('.over header.site');
+  if (hd) {
+    const paint = () => hd.classList.toggle('solid', scrollY > 60 || (menu && menu.classList.contains('open')));
+    addEventListener('scroll', paint, { passive: true }); if (mb) mb.addEventListener('click', paint); paint();
+  }
+
   /* product gallery */
   const slides = $$('.gallery .stage img'), thumbs = $$('.thumbs button');
   if (slides.length) {
@@ -44,10 +51,10 @@
   packs.forEach((p) => p.addEventListener('click', () => pickPack(p)));
   if (packs.length) pickPack($('.pack[aria-checked="true"]') || packs[0]);
 
-  /* phone sticky bar: appears once the first sign-up form has scrolled out of view */
+  /* phone sticky bar: shows whenever the sign-up form is off screen */
   const bar = $('.bar'), first = $('.signup');
   if (bar && first && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(first);
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting)).observe(first);
   }
 
   /* sign-up */
