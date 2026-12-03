@@ -184,32 +184,36 @@ footer .note{margin-top:18px;font-size:12px;color:var(--bone2)}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
-/* ---- torquemen.com: the earlier product-page LAYOUT in the homepage (Sun) COLOURS (owner 11-12) ---- */
+/* ---- torquemen.com: the earlier product-page LAYOUT in the homepage colours: white, cool grey, navy (owner 12-04: "too orangy") ---- */
 :root{
-  --ink:#141b2d; --mist:#5a5040; --body:#3f3a30; --line:#e6dccb; --line2:#d9c7a8;
-  --ground:#e9dbc3; --band:#f1e6d4; --navy:#141d33; --bone:#ecebe6; --bone2:#b9c0d0;
-  --tan:#de7e3b; --tan-ink:#9a4a17; --deep:#0e1527; --paper:#fbf7f0; --sand3:#f9f3ea;
+  --ink:#141b2d; --mist:#566075; --body:#3b4456; --line:#e1e4ea; --line2:#cfd4dd;
+  --ground:#e6e8ed; --band:#f1f2f5; --navy:#141d33; --bone:#ecebe6; --bone2:#b9c0d0;
+  --tan:#141d33; --tan-ink:#141d33; --deep:#0e1527; --paper:#fff; --sand3:#f6f7f9; --lab:#4d5769;
 }
+.mark i{background:#de7e3b!important}
+.eyebrow{color:var(--lab)}
+.btn-tan{color:#fff}
+.tag{color:#fff}
+.bar-buy .btn-tan,.day .btn-tan{background:#fff;color:var(--ink)}
+.play,.thumbs .t-video{background:#fff;color:var(--ink)}
+.step .where{color:var(--lab)}
 body{background:var(--paper);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-.strip{display:block;text-decoration:none;background:var(--tan);color:var(--ink);font-weight:700}
-.strip b{color:var(--ink)}
-header.site{background:var(--deep);border-bottom:0}
-header.site .icon-btn{color:#fff}
-header.site .mark{color:#fff}
-.menu{background:var(--deep)!important;border-top:1px solid rgba(236,235,230,.10)!important}
-.menu a{color:#fff;border-bottom-color:rgba(236,235,230,.08)!important}
-.menu a small{color:var(--bone2)!important}
-nav.main a{color:#fff}
-nav.main a:hover{color:#f0a46b!important}
+.strip{display:block;text-decoration:none;background:var(--navy);color:#fff;font-weight:700}
+.strip b{color:#fff}
+header.site{background:#fff;border-bottom:1px solid var(--line2)}
+header.site .icon-btn{color:var(--ink)}
+header.site .mark{color:var(--navy)}
+nav.main a{color:var(--ink)}
 .pack{background:#fff}
 .pack[aria-checked="true"]{background:var(--sand3)}
 .active{background:var(--sand3)}
 .step.this{border-color:var(--ink)}
 .chip{background:#fff}
 .day{background:var(--navy)}
-.day .eyebrow{color:#f0a46b}
+.day .eyebrow{color:#9fabc2}
+.time b{color:#fff}
 footer.site{background:var(--deep)}
-footer .mark i{box-shadow:0 0 28px rgba(222,126,59,.55)}
+
 .bar-buy{background:var(--deep);border-top:1px solid rgba(236,235,230,.12)}
 .bar-buy .nm b{color:#fff}
 .bar-buy .nm span{color:var(--bone2)}
@@ -224,7 +228,7 @@ nav.main{display:none}
 .menu a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font:600 18px/1.2 var(--f-cond);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .menu a small{display:block;font:400 13px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--mist);margin-top:2px}
 .newl{margin:0;display:flex;align-items:center;gap:8px;font:700 13px/1 var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--tan-ink)}
-.newl i{width:9px;height:9px;border-radius:50%;background:var(--tan);box-shadow:0 0 0 4px rgba(222,126,59,.22)}
+.newl i{width:9px;height:9px;border-radius:50%;background:var(--navy)}
 .price .now.soon{font:700 26px/1.1 var(--f-cond);letter-spacing:.04em;text-transform:uppercase}
 .pack .tick{font:600 12px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
 .signup{display:flex;flex-direction:column;gap:10px;padding:14px;border:2px solid var(--ink);border-radius:6px;background:#f7f8fa}
@@ -252,7 +256,7 @@ footer .mark i{width:.6em;height:.6em}
   body{padding-bottom:0}
   nav.main{display:flex;gap:22px;font:600 15px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase}
   nav.main a{text-decoration:none}
-  nav.main a:hover{color:var(--tan-ink)}
+  nav.main a:hover{text-decoration:underline;text-underline-offset:5px}
   .menu-btn,.menu{display:none!important}
   .how .num{height:160px}
 }
